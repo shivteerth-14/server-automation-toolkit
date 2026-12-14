@@ -1,8 +1,7 @@
 #!/bin/bash
-echo "=== System Report: $(date) ==="
-echo "--- Disk usage ---"
-df -h /
-echo "--- Memory usage ---"
-free -h
-echo "--- Top 5 CPU processes ---"
-ps aux --sort=-%cpu | head -6
+DISK=$(df / | awk 'NR==2 {gsub("%",""); print $5}')
+MEM=$(free | awk '/Mem:/ {printf "%d", $3/$2*100}')
+echo "$(date '+%F %T') | Disk: ${DISK}% | Memory: ${MEM}%"
+[ "$DISK" -ge 80 ] && echo "$(date '+%F %T') WARNING: disk usage high"
+[ "$MEM" -ge 80 ] && echo "$(date '+%F %T') WARNING: memory usage high"
+exit 0

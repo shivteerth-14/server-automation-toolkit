@@ -1,0 +1,4 @@
+PATH=/snap/bin:/usr/local/bin:/usr/bin:/bin
+*/5 * * * * /home/ubuntu/server-automation-toolkit/check_system.sh >> /home/ubuntu/toolkit-logs/system.log 2>&1
+0 2 * * * /home/ubuntu/server-automation-toolkit/backup_to_s3.sh >> /home/ubuntu/toolkit-logs/backup.log 2>&1
+30 2 * * * /home/ubuntu/server-automation-toolkit/cleanup_logs.sh >> /home/ubuntu/toolkit-logs/cleanup.log 2>&1
